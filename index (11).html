@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth scroll-pt-20">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Rabbit CBA - Servicio Técnico Informático en Córdoba</title>
+<meta name="description" content="Desde 2001 resolviendo tus dudas y potenciando tus equipos en Córdoba. Taller, ventas con sistema circular y Rabbit CBA LAB UI: laboratorio de IA y sistemas de decisión.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Roboto+Condensed:wght@700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com/3.4.17"></script>
+<script>
+tailwind.config = {
+  darkMode: 'media',
+  theme: { extend: {
+    colors: { brand: '#3235C4', sun: '#FFDE59', steel: '#7A7A7A' },
+    fontFamily: {
+      display: ['Anton', 'Impact', 'Arial Narrow', 'sans-serif'],
+      cond: ['"Roboto Condensed"', 'Arial Narrow', 'sans-serif'],
+      sans: ['Inter', 'system-ui', 'sans-serif']
+    }
+  } }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "name": "Rabbit CBA",
+      "url": "https://www.rabbitcba.com.ar",
+      "email": "lab_ui@rabbitcba.com",
+      "address": { "@type": "PostalAddress", "streetAddress": "Metán 935", "addressLocality": "Córdoba", "addressCountry": "AR" },
+      "department": { "@type": "Organization", "name": "Rabbit CBA LAB UI", "description": "Laboratorio de I+D en interfaces, análisis de datos e IA aplicada." }
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": "SeedIA",
+      "applicationCategory": "BusinessApplication",
+      "description": "Motor de análisis de datos estructurados que devuelve diagnósticos operativos, sugerencias o recomendaciones. Piloto cerrado.",
+      "publisher": { "@type": "Organization", "name": "Rabbit CBA LAB UI" },
+      "url": "https://www.rabbitcba.com.ar/#seedia"
+    }
+  ]
+}
+</script>
+</head>
+<body class="bg-white text-[#1B1B22] dark:bg-[#101018] dark:text-[#F1F1F6] font-sans text-[1.05rem] leading-relaxed pb-[env(safe-area-inset-bottom)]">
+
+<!-- Nav -->
+<header class="sticky top-0 z-10 bg-brand text-white pt-[env(safe-area-inset-top)]">
+  <div class="mx-auto max-w-5xl px-5 py-2.5 flex items-center justify-between gap-4">
+    <a href="#inicio" class="flex items-center gap-2.5 font-cond font-bold text-2xl text-sun no-underline">
+      <img src="img/logo.jpeg" alt="" class="w-10 h-10 rounded-lg">Rabbit CBA
+    </a>
+
+    <!-- Menú de computadora -->
+    <nav aria-label="Principal" class="hidden md:flex gap-5 text-[.95rem] font-medium">
+      <a class="opacity-90 hover:opacity-100 hover:underline" href="#historia">Historia</a>
+      <a class="opacity-90 hover:opacity-100 hover:underline" href="#taller">Taller</a>
+      <a class="opacity-90 hover:opacity-100 hover:underline" href="#ventas">Ventas</a>
+      <div class="relative group">
+        <a class="opacity-90 hover:opacity-100 hover:underline inline-flex items-center gap-1" href="#lab-ui" aria-haspopup="true">LAB UI <svg class="w-3 h-3" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 4l4 4 4-4"/></svg></a>
+        <div class="hidden group-hover:block group-focus-within:block absolute left-0 top-full pt-2 min-w-[200px]">
+          <div class="rounded-md bg-brand border border-white/25 shadow-lg py-1">
+            <a class="block px-4 py-2 hover:bg-white/10" href="#seedia">SeedIA</a>
+            <a class="block px-4 py-2 hover:bg-white/10" href="#sistema-ada">Sistema ADA</a>
+            <a class="block px-4 py-2 hover:bg-white/10" href="#matriz-de-riesgo">Matriz de Riesgo</a>
+          </div>
+        </div>
+      </div>
+      <a class="opacity-90 hover:opacity-100 hover:underline" href="#contacto">Contacto</a>
+    </nav>
+
+    <!-- Botón de menú para celular -->
+    <button id="menu-btn" type="button" class="md:hidden p-2 -mr-2 rounded-md hover:bg-white/10" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu-movil">
+      <svg id="ico-abrir" class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+      <svg id="ico-cerrar" class="w-7 h-7 hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+  </div>
+
+  <!-- Menú desplegable de celular -->
+  <nav id="menu-movil" aria-label="Menú móvil" class="hidden md:hidden border-t border-white/20 bg-brand px-5 pb-4">
+    <a class="block py-3 text-lg font-medium border-b border-white/10" href="#historia">Historia</a>
+    <a class="block py-3 text-lg font-medium border-b border-white/10" href="#taller">Taller</a>
+    <a class="block py-3 text-lg font-medium border-b border-white/10" href="#ventas">Ventas</a>
+    <a class="block py-3 text-lg font-medium border-b border-white/10" href="#lab-ui">Rabbit CBA LAB UI</a>
+    <a class="block py-2.5 pl-5 border-b border-white/10 opacity-90" href="#seedia">SeedIA</a>
+    <a class="block py-2.5 pl-5 border-b border-white/10 opacity-90" href="#sistema-ada">Sistema ADA</a>
+    <a class="block py-2.5 pl-5 border-b border-white/10 opacity-90" href="#matriz-de-riesgo">Matriz de Riesgo</a>
+    <a class="block mt-4 py-3 text-center text-lg font-semibold rounded-md bg-sun text-[#1B1B22]" href="#contacto">Contacto</a>
+  </nav>
+</header>
+
+<main id="inicio">
+  <!-- Hero -->
+  <div class="bg-brand text-white pt-12 pb-16 overflow-hidden">
+    <div class="mx-auto max-w-5xl px-5 grid md:grid-cols-[1.4fr_.8fr] gap-8 items-center">
+      <div>
+        <h1 class="font-display uppercase leading-[.95] text-[clamp(3rem,10vw,7.2rem)] mb-[.4em]">
+          Rabbit CBA <span class="block text-sun">Servicio técnico informático</span>
+        </h1>
+        <p class="text-xl font-medium max-w-[34ch] mb-4">Desde 2001 resolviendo tus dudas y potenciando tus equipos en Córdoba.</p>
+        <p class="max-w-[56ch] opacity-95">Más que un servicio técnico, somos tu aliado informático. Combinamos la experiencia de las clásicas casas de computación de los 90, donde te sentabas, aprendías y te asesorabas con un experto, con la innovación y velocidad que exige el mundo actual. Trabajamos todas las marcas y sistemas operativos.</p>
+        <div class="flex flex-wrap gap-3 mt-6">
+          <a href="#contacto" class="w-full sm:w-auto text-center inline-block px-5 py-3 rounded-md font-semibold bg-sun text-[#1B1B22] border-2 border-sun hover:brightness-95">Solicitar turno para taller</a>
+          <a href="#ventas" class="w-full sm:w-auto text-center inline-block px-5 py-3 rounded-md font-semibold border-2 border-white text-white hover:bg-white/10">Cotizar mi equipo usado</a>
+          <a href="#lab-ui" class="w-full sm:w-auto text-center inline-block px-5 py-3 rounded-md font-semibold border-2 border-white text-white hover:bg-white/10">Conocer Rabbit CBA LAB UI</a>
+        </div>
+      </div>
+      <img src="img/logo.jpeg" alt="Logo de Rabbit: un conejo blanco sobre fondo azul" class="w-full max-w-[180px] md:max-w-[320px] md:justify-self-end rounded-[28px] ring-[6px] ring-sun order-first md:order-none">
+    </div>
+  </div>
+  <div class="bg-sun text-[#1B1B22] font-cond font-bold text-lg text-center px-4 py-3">El corazón de la vieja casa de computación, en la era digital.</div>
+
+  <!-- Historia -->
+  <section id="historia" class="bg-steel text-white py-12 md:py-[4.5rem]">
+    <div class="mx-auto max-w-5xl px-5 grid md:grid-cols-2 gap-12">
+      <div>
+        <div aria-hidden="true" class="font-display text-black/90 leading-[.9] text-[clamp(5rem,16vw,11rem)]">2001</div>
+        <h2 class="font-display uppercase text-[clamp(2rem,5vw,3.2rem)] leading-[1.05] mt-4">Pasión por la informática desde 2001</h2>
+      </div>
+      <div>
+        <p class="mb-4 max-w-[62ch]">Rabbit CBA nació en 2001 como un cibercafé, un espacio donde la comunidad se reunía a aprender y conectarse. Desde entonces, no paramos de crecer. Detrás de este proyecto está Darío Tonello, quien perfeccionó su expertise trabajando para la multinacional AMX Móvil Claro Arg.</p>
+        <p class="mb-4 max-w-[62ch]">Hoy, Rabbit CBA mantiene intacta esa mística: la de un lugar donde te atendemos cara a cara, te explicamos todo lo que tu equipo necesita y te ayudamos a sacarle el máximo provecho. Ese toque humano que no se pierde es nuestra marca registrada.</p>
+        <img src="img/historia.jpeg" alt="Interior del local con pared azul, escritorio de trabajo y banquetas" loading="lazy" class="w-full aspect-[4/3] object-cover rounded-[10px] mt-5">
+      </div>
+    </div>
+  </section>
+
+  <!-- Servicios -->
+  <section id="servicios" class="py-12 md:py-[4.5rem]">
+    <div class="mx-auto max-w-5xl px-5">
+      <h2 class="font-display uppercase text-[clamp(2rem,5vw,3.2rem)] leading-[1.05] mb-4">Nuestros servicios</h2>
+
+      <!-- Taller -->
+      <div id="taller" class="py-12">
+        <h3 class="font-display uppercase text-[clamp(1.8rem,4vw,2.6rem)] leading-[1.05]">Taller Rabbit
+          <small class="block font-sans normal-case text-base font-medium text-[#55555F] dark:text-[#B4B4C2] leading-normal mt-2.5">Reparación y mantenimiento. ¿Tu PC o notebook están lentas o necesitan atención? Nos especializamos en MacOS, Linux y Windows.</small>
+        </h3>
+        <div class="grid md:grid-cols-2 gap-10 items-center mt-6">
+          <img src="img/posnet.jpeg" alt="Notebook con el logo de Rabbit Servicio Técnico sobre el mostrador" loading="lazy" class="w-full aspect-[4/3] object-cover rounded-[10px]">
+          <ul>
+            <li class="relative py-3.5 pl-6 border-b border-[#E2E2EA] dark:border-[#2A2A38] before:absolute before:left-0 before:top-[1.4rem] before:w-2.5 before:h-2.5 before:rounded-full before:bg-brand"><b class="block">Actualización de hardware</b>Cambio de discos, memorias RAM, placas y más.</li>
+            <li class="relative py-3.5 pl-6 border-b border-[#E2E2EA] dark:border-[#2A2A38] before:absolute before:left-0 before:top-[1.4rem] before:w-2.5 before:h-2.5 before:rounded-full before:bg-brand"><b class="block">Redes y nodos</b>Instalación, configuración y optimización de redes para tu hogar o pyme.</li>
+            <li class="relative py-3.5 pl-6 border-b border-[#E2E2EA] dark:border-[#2A2A38] before:absolute before:left-0 before:top-[1.4rem] before:w-2.5 before:h-2.5 before:rounded-full before:bg-brand"><b class="block">Mantenimiento integral</b>Diagnóstico preciso y solución definitiva.</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Ventas -->
+      <div id="ventas" class="grid md:grid-cols-[.9fr_1.1fr] gap-10 px-6 py-12 rounded-xl bg-[#F3F3F8] dark:bg-[#181824] md:-mx-8 md:px-8">
+        <h3 class="font-display uppercase text-[clamp(1.8rem,4vw,2.6rem)] leading-[1.05]">Ventas Rabbit
+          <small class="block font-sans normal-case text-base font-medium text-[#55555F] dark:text-[#B4B4C2] leading-normal mt-2.5">Sistema circular. Actualizate sin perder una pierna: lo pensamos para vos.</small>
+        </h3>
+        <ol>
+          <li class="relative py-3.5 pl-11 border-b border-[#E2E2EA] dark:border-[#2A2A38]"><span class="absolute left-0 top-3 w-7 h-7 rounded-full bg-brand text-white text-sm font-semibold grid place-items-center">1</span><b class="block">Recibimos tu usada en parte de pago</b>Traenos tu equipo viejo, PC o notebook.</li>
+          <li class="relative py-3.5 pl-11 border-b border-[#E2E2EA] dark:border-[#2A2A38]"><span class="absolute left-0 top-3 w-7 h-7 rounded-full bg-brand text-white text-sm font-semibold grid place-items-center">2</span><b class="block">Cotización sin cargo</b>Lo evaluamos y te damos un valor real en el acto.</li>
+          <li class="relative py-3.5 pl-11 border-b border-[#E2E2EA] dark:border-[#2A2A38]"><span class="absolute left-0 top-3 w-7 h-7 rounded-full bg-brand text-white text-sm font-semibold grid place-items-center">3</span><b class="block">Salto de calidad</b>Accedé a equipos de marcas líderes como Apple, Lenovo y más, pagando la diferencia.</li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- Rabbit CBA LAB UI -->
+  <section id="lab-ui" class="bg-brand text-white py-12 md:py-[4.5rem]">
+    <div class="mx-auto max-w-5xl px-5">
+      <nav aria-label="Ruta de navegación" class="text-sm text-white/85 mb-4"><a class="hover:underline" href="#inicio">Inicio</a> &gt; <span aria-current="page">LAB UI</span></nav>
+      <div class="mb-4">
+        <h2 class="font-display uppercase text-[clamp(2rem,5vw,3.2rem)] leading-[1.05]">Rabbit CBA LAB UI
+          <small class="block font-sans normal-case text-base font-medium text-sun leading-normal mt-2">Laboratorio de Interfaces y Sistemas de Decisión</small>
+        </h2>
+      </div>
+
+      <div class="grid md:grid-cols-[1.2fr_.8fr] gap-10 items-start mt-6">
+        <div>
+          <p class="mb-4 max-w-[62ch]">Rabbit CBA LAB UI es el laboratorio de investigación y desarrollo de Rabbit CBA. Diseñamos y construimos sistemas que procesan datos estructurados para generar diagnósticos operativos, sugerencias y recomendaciones en formato definido. No somos una agencia de diseño ni un servicio técnico tradicional: somos un espacio donde la experiencia de más de 20 años en informática se combina con desarrollo propio de lógica de decisión.</p>
+          <p class="max-w-[62ch]">Nuestro foco actual es SeedIA, un motor de análisis que ya tiene una implementación parcial en el piloto Esencia Run, y el Sistema ADA, el componente de decisión propietario que analiza datos declarados y devuelve un consejo operativo.</p>
+          <div class="flex flex-wrap gap-3 mt-6">
+            <a href="https://www.esenciarun.com.ar" target="_blank" rel="noopener" class="w-full sm:w-auto text-center inline-block px-5 py-3 rounded-md font-semibold bg-sun text-[#1B1B22] border-2 border-sun hover:brightness-95">Ver piloto en Esencia Run</a>
+            <a href="mailto:lab_ui@rabbitcba.com?subject=Consulta%20sobre%20Rabbit%20CBA%20LAB%20UI" class="w-full sm:w-auto text-center inline-block px-5 py-3 rounded-md font-semibold border-2 border-white text-white hover:bg-white/10">Consultar por el LAB</a>
+          </div>
+        </div>
+        <!-- Capturas de Esencia Run: reemplazar este bloque por <img src="img/esencia-run.webp" alt="Interfaz de Esencia Run mostrando la escala Fénix de −4 a +4" loading="lazy" ...> (WebP, máx. 200 KB, sin datos personales reales) -->
+        <div class="grid gap-5">
+        <img src="img/lab-ui-logo.webp" width="800" height="800" alt="Logotipo de Rabbit CBA LAB UI: conejo blanco, texto LAB-UI y la leyenda Elastic algorithm, sobre fondo azul con circuitos" class="w-full max-w-[320px] mx-auto aspect-square rounded-2xl ring-4 ring-sun">
+        <div class="rounded-xl border-2 border-dashed border-white/50 aspect-[4/3] grid place-items-center text-center text-white/90 p-4 text-sm">
+          Espacio reservado: captura de la interfaz de Esencia Run (sin datos personales reales)
+        </div>
+        </div>
+      </div>
+
+      <!-- SeedIA -->
+      <div id="seedia" class="rounded-xl bg-white text-[#1B1B22] dark:bg-[#181824] dark:text-[#F1F1F6] p-6 md:p-8 mt-12">
+        <p class="text-sm text-[#55555F] dark:text-[#B4B4C2] mb-3"><a class="hover:underline" href="#inicio">Inicio</a> &gt; <a class="hover:underline" href="#lab-ui">LAB UI</a> &gt; SeedIA</p>
+        <h3 class="font-display uppercase text-[clamp(1.6rem,4vw,2.4rem)] leading-[1.05]">SeedIA: inteligencia aplicada a la decisión</h3>
+        <ul class="mt-4">
+          <li class="relative py-3 pl-6 border-b border-[#E2E2EA] dark:border-[#2A2A38] before:absolute before:left-0 before:top-[1.2rem] before:w-2.5 before:h-2.5 before:rounded-full before:bg-brand"><b class="block">Qué es</b>Motor de análisis de datos estructurados que devuelve diagnósticos operativos, sugerencias o recomendaciones.</li>
+          <li class="relative py-3 pl-6 border-b border-[#E2E2EA] dark:border-[#2A2A38] before:absolute before:left-0 before:top-[1.2rem] before:w-2.5 before:h-2.5 before:rounded-full before:bg-brand"><b class="block">Input</b>Datos declarados en campos definidos (por ejemplo, escala Fénix −4 a +4).</li>
+          <li class="relative py-3 pl-6 border-b border-[#E2E2EA] dark:border-[#2A2A38] before:absolute before:left-0 before:top-[1.2rem] before:w-2.5 before:h-2.5 before:rounded-full before:bg-brand"><b class="block">Output</b>Consejo operativo en formato definido (panel, informe o JSON), con trazabilidad.</li>
+          <li class="relative py-3 pl-6 border-b border-[#E2E2EA] dark:border-[#2A2A38] before:absolute before:left-0 before:top-[1.2rem] before:w-2.5 before:h-2.5 before:rounded-full before:bg-brand"><b class="block">Autonomía</b>100% IA en el análisis; la decisión final queda en el humano.</li>
+          <li class="relative py-3 pl-6 border-b border-[#E2E2EA] dark:border-[#2A2A38] before:absolute before:left-0 before:top-[1.2rem] before:w-2.5 before:h-2.5 before:rounded-full before:bg-brand"><b class="block">Para quién</b>Adultos en entorno profesional. No es uso previsto para menores.</li>
+          <li class="relative py-3 pl-6 border-b border-[#E2E2EA] dark:border-[#2A2A38] before:absolute before:left-0 before:top-[1.2rem] before:w-2.5 before:h-2.5 before:rounded-full before:bg-brand"><b class="block">Estado</b>Piloto cerrado, no producción.</li>
+        </ul>
+      </div>
+
+      <!-- Sistema ADA -->
+      <div id="sistema-ada" class="rounded-xl bg-white text-[#1B1B22] dark:bg-[#181824] dark:text-[#F1F1F6] p-6 md:p-8 mt-6">
+        <p class="text-sm text-[#55555F] dark:text-[#B4B4C2] mb-3"><a class="hover:underline" href="#inicio">Inicio</a> &gt; <a class="hover:underline" href="#lab-ui">LAB UI</a> &gt; Sistema ADA</p>
+        <h3 class="font-display uppercase text-[clamp(1.6rem,4vw,2.4rem)] leading-[1.05]">Sistema ADA: el motor de decisión propio
+          <small class="block font-sans normal-case text-base font-medium text-[#55555F] dark:text-[#B4B4C2] leading-normal mt-2">Implementación piloto</small>
+        </h3>
+        <ul class="mt-4">
+          <li class="relative py-3 pl-6 border-b border-[#E2E2EA] dark:border-[#2A2A38] before:absolute before:left-0 before:top-[1.2rem] before:w-2.5 before:h-2.5 before:rounded-full before:bg-brand"><b class="block">Naturaleza</b>Desarrollo propio de Rabbit CBA LAB UI. No es un modelo de terceros en la capa de decisión.</li>
+          <li class="relative py-3 pl-6 border-b border-[#E2E2EA] dark:border-[#2A2A38] before:absolute before:left-0 before:top-[1.2rem] before:w-2.5 before:h-2.5 before:rounded-full before:bg-brand"><b class="block">Función</b>Procesa los datos estructurados que recibe SeedIA y genera el consejo operativo.</li>
+          <li class="relative py-3 pl-6 border-b border-[#E2E2EA] dark:border-[#2A2A38] before:absolute before:left-0 before:top-[1.2rem] before:w-2.5 before:h-2.5 before:rounded-full before:bg-brand"><b class="block">Implementación actual</b>Operativo de forma parcial en el piloto Esencia Run (www.esenciarun.com.ar).</li>
+          <li class="relative py-3 pl-6 border-b border-[#E2E2EA] dark:border-[#2A2A38] before:absolute before:left-0 before:top-[1.2rem] before:w-2.5 before:h-2.5 before:rounded-full before:bg-brand"><b class="block">Qué hace en Esencia Run</b>Recoge la escala Fénix (−4 a +4) como dato declarado, aplica reglas de análisis y devuelve un consejo operativo. No consulta GPS, Strava ni cuentas externas. No emite diagnósticos ni indicaciones médicas.</li>
+          <li class="relative py-3 pl-6 border-b border-[#E2E2EA] dark:border-[#2A2A38] before:absolute before:left-0 before:top-[1.2rem] before:w-2.5 before:h-2.5 before:rounded-full before:bg-brand"><b class="block">Estado</b>Piloto / prototipo con reglas definidas. Gobernanza y versionado formal en backlog.</li>
+        </ul>
+        <div class="flex flex-wrap gap-3 mt-5">
+          <a href="https://www.esenciarun.com.ar" target="_blank" rel="noopener" class="inline-block px-5 py-3 rounded-md font-semibold bg-brand text-white border-2 border-brand hover:brightness-110">Ver piloto en Esencia Run</a>
+          <a href="docs/sistema-ada.pdf" download="Sistema-ADA-Rabbit-CBA-LAB-UI.pdf" class="inline-flex items-center gap-2 px-5 py-3 rounded-md font-semibold border-2 border-brand text-brand dark:text-white dark:border-white hover:bg-brand/10"><svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0l-4-4m4 4l4-4M5 20h14"/></svg>Descargar presentación del Sistema ADA (PDF)</a>
+        </div>
+      </div>
+
+      <!-- Matriz de Riesgo -->
+      <div id="matriz-de-riesgo" class="rounded-xl bg-white text-[#1B1B22] dark:bg-[#181824] dark:text-[#F1F1F6] p-6 md:p-8 mt-6">
+        <p class="text-sm text-[#55555F] dark:text-[#B4B4C2] mb-3"><a class="hover:underline" href="#inicio">Inicio</a> &gt; <a class="hover:underline" href="#lab-ui">LAB UI</a> &gt; Matriz de Riesgo</p>
+        <h3 class="font-display uppercase text-[clamp(1.6rem,4vw,2.4rem)] leading-[1.05]">Nuestra Matriz de Riesgo</h3>
+        <p class="mt-4 max-w-[68ch]">Toda implementación de IA que trabaja con datos sensibles requiere una matriz de riesgo. En Rabbit CBA LAB UI la hacemos pública como ejercicio de transparencia.</p>
+        <div class="overflow-x-auto mt-5">
+          <table class="w-full text-left text-[.95rem] border-collapse">
+            <caption class="sr-only">Resumen de los 5 puntos de la Matriz de Riesgo</caption>
+            <thead><tr class="border-b-2 border-brand"><th scope="col" class="py-2 pr-4 font-semibold">Punto</th><th scope="col" class="py-2 font-semibold">Resumen</th></tr></thead>
+            <tbody>
+              <tr class="border-b border-[#E2E2EA] dark:border-[#2A2A38] align-top"><th scope="row" class="py-3 pr-4 font-semibold">1. Qué hace SeedIA</th><td class="py-3">Análisis de datos estructurados → diagnóstico operativo / sugerencia / recomendación.</td></tr>
+              <tr class="border-b border-[#E2E2EA] dark:border-[#2A2A38] align-top"><th scope="row" class="py-3 pr-4 font-semibold">2. Modelo propio vs. API</th><td class="py-3">Fase 1: API auxiliar. Fase 2: capa propia. Fase 3: modelo propio (evaluación).</td></tr>
+              <tr class="border-b border-[#E2E2EA] dark:border-[#2A2A38] align-top"><th scope="row" class="py-3 pr-4 font-semibold">3. Interacción y menores</th><td class="py-3">Conversacional limitada. Emocional limitada (estado declarado). No apto para todo público sin salvaguardas.</td></tr>
+              <tr class="border-b border-[#E2E2EA] dark:border-[#2A2A38] align-top"><th scope="row" class="py-3 pr-4 font-semibold">4. Datos que procesa</th><td class="py-3">Datos personales (ID). Datos sensibles (estado emocional declarado). Terceros: no previsto. Riesgo: Alto.</td></tr>
+              <tr class="align-top"><th scope="row" class="py-3 pr-4 font-semibold">5. Estado actual</th><td class="py-3">Piloto cerrado. Gobernanza ADA, DPIA y protocolo de crisis en backlog.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <a href="docs/matriz-de-riesgo-rabbit-cba-lab-ui.pdf" download="Matriz-de-Riesgo-Rabbit-CBA-LAB-UI.pdf" class="inline-flex items-center gap-2 mt-5 px-5 py-3 rounded-md font-semibold bg-brand text-white border-2 border-brand hover:brightness-110"><svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0l-4-4m4 4l4-4M5 20h14"/></svg>Descargar Matriz de Riesgo completa (PDF)</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contacto -->
+  <section id="contacto" class="bg-[#F3F3F8] dark:bg-[#181824] py-12 md:py-[4.5rem]">
+    <div class="mx-auto max-w-5xl px-5 grid md:grid-cols-2 gap-12">
+      <div>
+        <h2 class="font-display uppercase text-[clamp(2rem,5vw,3.2rem)] leading-[1.05] mb-4">Escribinos</h2>
+        <p class="max-w-[62ch]">Contanos qué necesitás y te respondemos por WhatsApp.</p>
+        <form id="wa-form" novalidate class="grid gap-3.5 mt-5">
+          <label class="grid gap-1.5 font-semibold text-[.95rem]">Tu nombre
+            <input id="f-nombre" autocomplete="name" required class="w-full px-3.5 py-3 font-normal text-base rounded-md border-2 border-[#E2E2EA] dark:border-[#2A2A38] bg-white dark:bg-[#101018] focus:border-brand focus:outline-none">
+          </label>
+          <label class="grid gap-1.5 font-semibold text-[.95rem]">¿Qué necesitás?
+            <select id="f-motivo" class="w-full px-3.5 py-3 font-normal text-base rounded-md border-2 border-[#E2E2EA] dark:border-[#2A2A38] bg-white dark:bg-[#101018] focus:border-brand focus:outline-none">
+              <option>Turno para taller</option><option>Cotizar mi equipo usado</option><option>Consulta sobre LAB UI (SeedIA / ADA)</option><option>Otra consulta</option>
+            </select>
+          </label>
+          <label class="grid gap-1.5 font-semibold text-[.95rem]">Mensaje
+            <textarea id="f-msg" placeholder="Ej: mi notebook está lenta y quiero revisarla" class="w-full min-h-[110px] resize-y px-3.5 py-3 font-normal text-base rounded-md border-2 border-[#E2E2EA] dark:border-[#2A2A38] bg-white dark:bg-[#101018] focus:border-brand focus:outline-none"></textarea>
+          </label>
+          <button type="submit" class="px-5 py-3 rounded-md font-semibold bg-[#25D366] text-[#0b2e17] border-2 border-[#25D366] hover:brightness-95 cursor-pointer">Enviar por WhatsApp</button>
+          <p id="f-note" role="status" class="text-sm text-[#55555F] dark:text-[#B4B4C2]">Se abre WhatsApp con tu mensaje listo para enviar.</p>
+        </form>
+      </div>
+      <div class="text-[#55555F] dark:text-[#B4B4C2]">
+        <img src="img/afuera.jpeg" alt="Frente del local Rabbit en Metán 935" loading="lazy" class="w-full max-w-[420px] aspect-[4/5] object-cover rounded-[10px]">
+        <div class="mt-6">
+          <p class="mb-4"><b class="text-[#1B1B22] dark:text-[#F1F1F6]">Dirección</b><br>Metán 935, PB, Dpto. OF 3, entre Iruya y La Banda. Barrio Parque Atlántica, Córdoba.</p>
+          <p class="mb-4"><b class="text-[#1B1B22] dark:text-[#F1F1F6]">Horarios de atención</b><br>[Lunes a Viernes de 8:30 a 19:00 hs - Sábados de 8:30 a 13:00 hs]</p>
+        </div>
+        <div class="flex gap-3 mt-5">
+          <a id="wa-icon" href="#contacto" aria-label="WhatsApp" title="WhatsApp" class="w-[52px] h-[52px] rounded-full bg-[#25D366] text-[#0b2e17] grid place-items-center transition-transform hover:-translate-y-0.5"><svg class="w-[26px] h-[26px]" viewBox="0 0 24 24" fill="currentColor"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.4-1.48-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.14.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.08-.8.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.07c.15.2 2.1 3.2 5.08 4.49.7.3 1.26.49 1.7.63.72.23 1.36.2 1.87.12.57-.08 1.76-.72 2-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35M12.05 21.8a9.87 9.87 0 01-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 01-1.51-5.26c0-5.45 4.44-9.88 9.89-9.88 2.64 0 5.12 1.03 6.99 2.9a9.83 9.83 0 012.89 6.99c0 5.45-4.44 9.88-9.89 9.88m8.41-18.3A11.8 11.8 0 0012.05 0C5.5 0 .16 5.34.16 11.89c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.88 11.88 0 005.68 1.45c6.55 0 11.89-5.34 11.89-11.9 0-3.17-1.23-6.15-3.47-8.4z"/></svg></a>
+          <a href="https://instagram.com/rabbit_cba" target="_blank" rel="noopener" aria-label="Instagram @rabbit_cba" title="Instagram" class="w-[52px] h-[52px] rounded-full bg-brand text-white grid place-items-center transition-transform hover:-translate-y-0.5"><svg class="w-[26px] h-[26px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></a>
+          <a href="mailto:lab_ui@rabbitcba.com" aria-label="Email" title="lab_ui@rabbitcba.com" class="w-[52px] h-[52px] rounded-full bg-brand text-white grid place-items-center transition-transform hover:-translate-y-0.5"><svg class="w-[26px] h-[26px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></a>
+          <a href="https://www.linkedin.com/in/darioatonello" target="_blank" rel="noopener" aria-label="LinkedIn" title="LinkedIn" class="w-[52px] h-[52px] rounded-full bg-brand text-white grid place-items-center transition-transform hover:-translate-y-0.5"><svg class="w-[26px] h-[26px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 11v6M8 7.5v.01M12 17v-6m0 3c0-2 1.5-3 3-3s2 1.2 2 3v3"/></svg></a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="bg-black text-[#cfcfd6] py-8 text-sm">
+  <div class="mx-auto max-w-5xl px-5 grid grid-cols-1 md:grid-cols-3 items-center gap-4 text-center">
+    <span>© 2026 Rabbit CBA. Todos los derechos reservados.</span>
+    <span>Reparación y mantenimiento de equipos informáticos</span>
+    <span>Creado por <a href="https://creaweb.com.ar" target="_blank" rel="noopener" class="text-sun hover:underline">creaweb.com.ar</a></span>
+  </div>
+</footer>
+
+<script>
+const WHATSAPP = "5493518105616";
+(function(){
+  var f=document.getElementById('wa-form'),n=document.getElementById('f-note');
+  var ok='text-sm text-[#55555F] dark:text-[#B4B4C2]', err='text-sm font-semibold text-[#C62828]';
+  if(WHATSAPP){var d=document.getElementById('wa-icon');d.href='https://wa.me/'+WHATSAPP;d.target='_blank';d.rel='noopener';}
+  f.addEventListener('submit',function(e){
+    e.preventDefault();
+    var nom=document.getElementById('f-nombre').value.trim();
+    if(!nom){n.textContent='Escribí tu nombre para continuar.';n.className=err;document.getElementById('f-nombre').focus();return;}
+    if(!WHATSAPP){n.textContent='Falta cargar el número de WhatsApp del negocio.';n.className=err;return;}
+    var t='Hola Rabbit CBA, soy '+nom+'.\nMe interesa: '+document.getElementById('f-motivo').value+'.';
+    var m=document.getElementById('f-msg').value.trim();
+    if(m)t+='\n'+m;
+    n.textContent='Abriendo WhatsApp…';n.className=ok;
+    window.open('https://wa.me/'+WHATSAPP+'?text='+encodeURIComponent(t),'_blank','noopener');
+  });
+})();
+</script>
+
+<script>
+// Menú de celular
+(function(){
+  var btn=document.getElementById('menu-btn'), menu=document.getElementById('menu-movil');
+  function setMenu(open){
+    menu.classList.toggle('hidden',!open);
+    btn.setAttribute('aria-expanded',open);
+    btn.setAttribute('aria-label',open?'Cerrar menú':'Abrir menú');
+    document.getElementById('ico-abrir').classList.toggle('hidden',open);
+    document.getElementById('ico-cerrar').classList.toggle('hidden',!open);
+  }
+  btn.addEventListener('click',function(){ setMenu(menu.classList.contains('hidden')); });
+  menu.querySelectorAll('a').forEach(function(a){ a.addEventListener('click',function(){ setMenu(false); }); });
+})();
+</script>
+</body>
+</html>
